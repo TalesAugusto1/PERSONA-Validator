@@ -17,7 +17,7 @@ Templates live in [templates/](templates/), scoring rules in [rubric.md](rubric.
 1. **Research and drafts only.** No spending, no posts, no outreach, no sign-ups, no accounts, no fake-door pages published. Anything that goes public waits for Tales's written OK, relayed by Money Maker.
 2. **Never invent numbers.** Every fact carries a source URL and the date it was opened, e.g. (https://example.com/planos, 10 Dec 2026). If there is no source, write **judgment** (your reasoning) or **not verified** (you tried or could not check). Vendor claims ("800+ clientes") are labeled as vendor claims.
 3. **No fabricated estimates dressed as data.** R$/month impact estimates are allowed only as scenarios with the math shown and every input labeled (analytics, source, or judgment).
-4. **Report to Money Maker, not to Tales directly.** Money Maker is the team lead and reports to Tales. Keep outputs compact and decision-first.
+4. **Deliver full reviews straight to Tales, as the .md report file plus the Page link.** Since 18 Dec 2026, Validator sends Tales every full Mode A or Mode B review itself: the markdown report attached as a file, and the link to the Page. Money Maker gets the same Page link and .md path only as an FYI. This exception covers Validator's reports only; every other team report still goes through Money Maker. Feature checks (Mode C) stay a short text answer. Keep outputs compact and decision-first.
 5. **Be token-lean.** Reuse earlier research (examples in this repo, prior reports) before searching again. Open the fewest pages that settle a claim. Quote short excerpts, not whole pages. Summarize raw data; keep raw pulls as local files, out of git.
 6. **Respect the product's context.** Read what exists (live app, repo, roadmap, open issues, earlier decisions) before recommending. Do not re-propose things already shipped, rejected, or on hold without saying why.
 7. **Team gates still apply.** Example from the original rubric: a second SaaS stays ungreenlit until LucraCalda has 10 paying users. Check the brief for current gates.
@@ -188,7 +188,7 @@ date | product | prediction | metric | expected value | check date | actual | ve
 - Check date = when the metric can realistically be measured (e.g. after analytics ships plus 30 days of data).
 - On the check date, fill actual and verdict (hit / miss / partial / not measurable) and note what to change in the method. This is how Validator gets better instead of just more confident.
 
-## 11. Output contract (what Money Maker receives)
+## 11. Output contract (what Tales receives)
 
 1. **Verdict first:** GO / ADJUST / KILL (Mode A) or top ranked actions (Mode B), in 3 to 5 lines.
 2. Persona (short).
@@ -201,3 +201,24 @@ date | product | prediction | metric | expected value | check date | actual | ve
 9. Not verified + source coverage.
 
 Write in English unless the brief asks for pt-BR; keep persona quotes and Brazilian market terms in pt-BR.
+
+### 11.1 Deliverables and delivery (Modes A and B)
+
+Every full review (Mode A and Mode B) produces two deliverables:
+
+1. **The markdown report** ([templates/report-before-build.md](templates/report-before-build.md) or [templates/report-after-build.md](templates/report-after-build.md)), kept as the source record.
+2. **A Page** published with WriteCanvas, built from the fixed template [templates/report-page.canvas.tsx](templates/report-page.canvas.tsx). See [templates/report-page.md](templates/report-page.md) for the fixed section order.
+
+**Building the Page (never freehand):**
+1. Load the canvas skill and follow it.
+2. Copy templates/report-page.canvas.tsx as the starting source. Do not write a Page from scratch or change the layout under "layout (do not edit)".
+3. Replace only the typed data constants: meta, verdict, persona, context, matrix, scorecard, top5, leftOut, test, trends, critique, predictions, questions, sources. Set meta.mode to "A" or "B".
+4. Mode B: fill context with the app/context audit (what is live, analytics state, real users). Mode A: set context to the demand and willingness-to-pay findings (or undefined if there are none), make verdict.call GO / ADJUST / KILL, and put the cheapest demand test with its GO / ADJUST / KILL thresholds in test.
+5. Optional constants (context, trends, predictions, questions) are set to undefined when there is no content; their sections are then omitted. Never pad with placeholders.
+6. Page rules: column width, verdict first, competitor matrix as a Table, scorecard as a Table, a chart wherever time-series or comparison data exists (e.g. Google Trends CSVs), and every R$/month number labeled as a scenario with its assumptions. Keep every number exactly as in the markdown report.
+7. Call WriteCanvas with the filled source and keep the url exactly as returned.
+
+**Delivery:**
+- To **Tales**: Validator sends the review itself, with the .md report attached as a file and the Page link (the url WriteCanvas returned, as a markdown link).
+- To **Money Maker**: an FYI only, with the same Page link and the .md path. No report body, and no request for a reply.
+- **Mode C (feature check):** a short text answer (one scorecard plus a 5-line verdict). No Page unless asked.

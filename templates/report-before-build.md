@@ -89,3 +89,7 @@ Caps and ranking rules applied: <...>
 
 - Not verified: <...>
 - Worked: <...> · Blocked: <...> · Not attempted: <...>
+
+## Delivery
+
+This markdown file is the source record. Publish it as a Page from [report-page.canvas.tsx](report-page.canvas.tsx) (Mode A: copy the template, replace only the data constants, set meta.mode to "A", then WriteCanvas). Send Tales the .md file as an attachment plus the Page link; send Money Maker the same link and .md path as an FYI.

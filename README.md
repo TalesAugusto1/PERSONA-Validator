@@ -39,7 +39,9 @@ Every full review returns, in this order:
 8. Prediction-log rows added.
 9. Not verified + source coverage.
 
-Reports go to **Money Maker**, the team lead that reports to Tales, not to Tales directly.
+**Deliverables:** every full review (Modes A and B) ends with the markdown report (the source record) and a Page published with WriteCanvas from the fixed template [templates/report-page.canvas.tsx](templates/report-page.canvas.tsx) (column width, verdict first, competitor matrix and scorecard as tables, charts where data exists, scenario R$/month numbers labeled). Only the template's data constants change; the layout is never written freehand ([templates/report-page.md](templates/report-page.md)).
+
+**Delivery:** since 18 Dec 2026, Validator sends Tales every full review directly, as the .md report attached as a file plus the Page link. Money Maker gets the same link and .md path only as an FYI. This exception covers Validator's reports only; every other report still goes through Money Maker. Feature checks (Mode C) stay a short text answer.
 
 ## Rules
 
@@ -55,7 +57,7 @@ Reports go to **Money Maker**, the team lead that reports to Tales, not to Tales
 |---|---|
 | [SKILL.md](SKILL.md) | The playbook skill: modes, steps, sources, self-critique, prediction log |
 | [rubric.md](rubric.md) | Rubric v2 (7 criteria, /35), ranking rules, caps, demand-test template |
-| [templates/](templates/) | persona, competitor-matrix, feature-scorecard, report-before-build, report-after-build, prediction-log |
+| [templates/](templates/) | persona, competitor-matrix, feature-scorecard, report-before-build, report-after-build, prediction-log, report-page.canvas.tsx (fixed Page template), report-page.md |
 | [scripts/](scripts/) | Keyless helpers: Play reviews, Google autocomplete, Google Trends, gnome-castle setup |
 | [examples/lucracalda/](examples/lucracalda/) | Real worked example (ADJUST, 17/25 on rubric v1, 10 Dec 2026) |
 | [CHANGELOG.md](CHANGELOG.md) | History |
