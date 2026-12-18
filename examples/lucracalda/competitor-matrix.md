@@ -1,11 +1,14 @@
-# Competitor feature matrix: LucraCalda vs market (10 Dec 2026)
+# Competitor feature matrix: LucraCalda vs market (updated 18 Dec 2026)
 
 **Source:** S1 section 3 "Competitor snapshot (verified 10 Dec 2026 unless noted)", with vendor URLs from S1 section 7. Later note from S3 added under the table.
 **Wedge checked:** customer-facing quote/order link with Pix sinal.
 
 | Product | Paid price | Free tier | Quote / order link for the client | Pix sinal in link | Alerts / price history | Play rating / installs | Source (10 Dec 2026) |
 |---|---|---|---|---|---|---|---|
-| **LucraCalda** | R$19,90/mês (card or MP balance) | 3 recipes | No (text price table) | No | Advertised, not built | n/a | repo main 9a6a6bb; live landing |
+| **LucraCalda** | R$19,90/mês · R$149/ano (card/MP + Pix prepaid pass) | **2 recipes** (cut from 5 on 17 Dec) + 7-day Pro trial (unadvertised on / and /planos) | No (text menu for WhatsApp; quote-link fake door #50) | No | Yes (monthly reminder, 1-tap update, history; shipped Wave 3b) | Web (mobile+desktop), n/a | live site & repo main 278ad1dc (18 Dec 2026) |
+| **Receitório** *(added 18 Dec)* | R$12,90/mês · R$99,90/ano · R$189 Vitalício (card 7-day trial, Pix/boleto pass; prices rise 1 Jan) | **Unlimited** recipes, insumos, packaging & calculator | Sales/order tracking (paid) | No | NF-e QR code scanner imports ingredient prices | Android, iOS, Windows, Mac; Play ? | https://receitorio.app/ (18 Dec 2026) |
+| **Missô** *(added 18 Dec)* | R$24,92/mês (annual -16.7%; monthly ~R$29,90 inferred) | **5 products, 5 fichas técnicas, 1 form**, ∞ sales | Public vitrine + order form | No | Auto-updates fichas; .xls/.xlsx/.csv import | Web + iOS + Android beta; Play ? | https://misso.app/ (18 Dec 2026) |
+| **Doce Lucro** *(added 18 Dec)* | IAP / "sem mensalidade" web pitch (price in app) | Free tier (with ads) | No | No | Complaint: no recipe auto-update or unit change | 4,85★, 1.038 ratings, 50 mil+ installs (Android only) | https://play.google.com/store/apps/details?id=com.jsl.profit (18 Dec 2026) |
 | Lucro na Confeitaria | R$20,90/mês, R$199,90/ano | 20 recipes, 15 products | PDF quotes, agenda | Not found | Not found | 3,8★, 255 ratings, 50 mil+ installs | https://www.lucronaconfeitaria.com/planos ; https://play.google.com/store/apps/details?id=com.mayrinck.receitas |
 | Doce Cálculo | R$19,99 / R$29,99 per mês, 7-day trial | 5 recipes | Yes (Pro): public quote link the client accepts | Pix QR at the counter only | Yes ("Avisos antes do prejuízo", "Histórico de preços") | ? | https://docecalculo.com.br/ |
 | Custello | Premium (price in app; IAP R$6,99-19,90) | Unlimited recipes, 1 quote ever | WhatsApp quote | No | Impact preview | 4,35★, 26 ratings, 1 mil+ installs | https://custello.com.br/ ; https://play.google.com/store/apps/details?id=com.receitacerta |

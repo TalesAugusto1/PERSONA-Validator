@@ -35,6 +35,7 @@ Confeiteira caseira who sells doces, bolos and brigadeiros, often by encomenda, 
 | P4 | Prices feel too low to be viable locally; buyers push back | loud | Top comment on the margin video (173 likes): R$288 per cento is "impossível na minha cidade" (S1); S3 row 10 | retention / conversion |
 | P5 | Tools cost money; free is the default | loud | "grátis" autocomplete modifiers; "hoje em dia tudo é vendido e tudo muito caro" (S1 section 2) | conversion |
 | P6 | Quote / sinal by WhatsApp | quiet | About 7 of 1.120 comments (<1%); sample biased toward beginners (*judgment* in S1) | ARPU |
+| P7 | Paid-unlock failures, unreachable support, hard cancel, and mobile-only friction | sharp | Play Store reviews pulled 18 Dec 2026: Lucro na Confeitaria 1★ "Paguei pelo cardapio digital e nada mudou. Nao tenho acesso" & 2★ "fui tentar usar no computador ... e não consegui baixar"; PediPedi 1★ "paguei e não consigo usar, nem entrar em contato"; Doce Lucro 3★ "muito ruim só usar no celular, não tem versão para computador" & 2★ "como cancelar a cobrança mensal?" | trust / retention |
 
 ## Buying and leaving triggers
 
