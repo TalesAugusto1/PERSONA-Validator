@@ -1,0 +1,4 @@
+# Validator research helpers (keyless public sources only)
+google-play-scraper==1.4.0   # scripts/play_reviews.py
+pytrends==4.9.2              # scripts/google_trends.py (pandas comes with it)
+# scripts/google_autocomplete.py uses only the Python standard library.

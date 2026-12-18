@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Research outputs (raw data stays local, never commit large data)
+out/
+*_out/
+trends_out/
+*.csv
+*.json
+!examples/**/*.json
+
+# Secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
