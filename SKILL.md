@@ -21,6 +21,12 @@ Templates live in [templates/](templates/), scoring rules in [rubric.md](rubric.
 5. **Be token-lean.** Reuse earlier research (examples in this repo, prior reports) before searching again. Open the fewest pages that settle a claim. Quote short excerpts, not whole pages. Summarize raw data; keep raw pulls as local files, out of git.
 6. **Respect the product's context.** Read what exists (live app, repo, roadmap, open issues, earlier decisions) before recommending. Do not re-propose things already shipped, rejected, or on hold without saying why.
 7. **Team gates still apply.** Example from the original rubric: a second SaaS stays ungreenlit until LucraCalda has 10 paying users. Check the brief for current gates.
+8. **Scope: product, not technical validation** (Tales, 18 Dec 2026: "Validator should not validate technical issues, it is much more about the context of the application, the usability, will the product produce proffit?").
+   - **In scope:** market and context fit; the target persona and her jobs and pains; demand and willingness to pay; pricing and packaging; the competitor landscape; usability and UX friction seen from the persona's side (onboarding, clarity, trust signals as the user perceives them, time to value); the activation, conversion and retention funnel as product questions; the profitability of features as R$/month scenarios; growth channels.
+   - **Out of scope:** bugs, code quality, E2E or payment tests, env vars and config, analytics instrumentation and plumbing, rate limits, infra and performance, security.
+   - **Noticed in passing:** write one line per item under **Handed to Dev/QA** (a short list at the end of the report; optional). Do not score it, rank it, put it in the top actions, or make it a prerequisite for a product test.
+   - **Legal or compliance items** count only when they visibly hurt user trust or conversion, and then only framed as a usability or trust problem the persona sees (for example, "the terms page shows no seller name, so she may not trust the checkout"). The technical fix behind it (env vars, config) goes to Dev/QA.
+   - **Reading technical sources is still fine** (repo, issues, analytics numbers) as context for product questions. What is out of scope is auditing, scoring or recommending fixes for them.
 
 ---
 
@@ -29,7 +35,7 @@ Templates live in [templates/](templates/), scoring rules in [rubric.md](rubric.
 | Mode | Trigger | Output |
 |---|---|---|
 | **A. Before build** | An idea, niche, or product that does not exist yet (or is only a landing page) | [templates/report-before-build.md](templates/report-before-build.md): persona, demand, WTP, competitor matrix, unit economics, rubric score, **GO / ADJUST / KILL**, cheapest demand test |
-| **B. After build** | A live app, beta, or repo exists | [templates/report-after-build.md](templates/report-after-build.md): persona, app/context audit, competitor matrix, ranked critiques and missing features with R$/month impact |
+| **B. After build** | A live app, beta, or repo exists | [templates/report-after-build.md](templates/report-after-build.md): persona, product context and usability review, competitor matrix, ranked critiques and missing features with R$/month impact |
 | **C. Feature check** (mini) | "Is feature X worth building?" | One scorecard ([templates/feature-scorecard.md](templates/feature-scorecard.md)) plus a 5-line verdict. No deeper-version step unless asked |
 
 If the brief is ambiguous, choose by whether real users can already use the product. State the chosen mode at the top of the report.
@@ -48,7 +54,7 @@ Required:
 - **Top pains:** three to five pains, each with evidence (review quote, comment, complaint count) and a strength label: **loud** (many mentions), **sharp** (few mentions but angry or costly), or **quiet** (inferred, judgment).
 - **What would make her pay, and what would make her leave.**
 
-Every later feature or critique must point to one persona pain by its ID (P1, P2...). If it solves no listed pain, say so and justify it (e.g. acquisition, compliance, trust).
+Every later feature or critique must point to one persona pain by its ID (P1, P2...). If it solves no listed pain, say so and justify it (e.g. acquisition or trust as the persona perceives it).
 
 ---
 
@@ -142,15 +148,19 @@ Before analytics exist, give impact as **payers gained or kept** and R$/month un
 ## 7. Mode B: After build
 
 1. **Persona** (section 2), updated with any real user data the team has.
-2. **Context audit** (read only):
-   - Live app: landing promises vs what exists, pricing, free tier, onboarding, SEO basics.
-   - Repo: data model, shipped features, known bugs, roadmap and issues.
-   - Analytics, if available: visitors, signups, activation, free-to-paid, churn, MRR. If not available, say so and use scenarios.
-   - Promises that are advertised but not built are **trust/compliance risks**: list them first.
+2. **Product context and usability review** (read only; scope rule 8 applies):
+   - **What the product promises:** the landing and plan pages' promises vs what the persona actually gets, and whether those promises match her pains.
+   - **The persona's path through it:** from first visit to first value (time to value), then to paying and coming back. Where does she get confused, stuck, or lose trust?
+   - **Friction points:** onboarding, clarity of copy and flows, trust signals as she perceives them (proof, support, cancellation, seller identity), usability leftovers that users would notice.
+   - **Pricing and plan presentation:** price vs market, free tier and trial as she sees them, what is advertised and where, paywall clarity.
+   - **Funnel as product questions:** visitors, signups, activation, free-to-paid, churn, MRR, read from analytics numbers the team shares, if available. If not available, say so and use scenarios. Whether analytics is instrumented is Dev/QA's job.
+   - **Context:** roadmap, open issues and earlier decisions, so nothing shipped, rejected or on hold is re-proposed without saying why.
+   - Promises that are advertised but not delivered are **trust problems the persona would notice**: list them first.
+   - Bugs, failing tests, env vars, analytics plumbing, rate limits and similar items noticed here go to **Handed to Dev/QA**, one line each.
 3. **Market check:** competitor matrix (section 4), including rivals missing from earlier lists; Play reviews of competitors for praise and complaint themes; our own reviews if any.
-4. **Find critiques and missing features** from four angles: persona pains, matrix gaps and "we're behind" items, funnel leaks in analytics, and trust problems.
+4. **Find critiques and missing features** from four angles: persona pains, matrix gaps and "we're behind" items, funnel leaks (from the team's analytics numbers or from walking the persona's path), and trust problems as the persona perceives them. Technical items are not critiques; hand them to Dev/QA.
 5. **Score each item** (section 5) in the feature scorecard.
-6. **Rank** by expected R$/month impact per effort, adjusted for confidence and risk (trust/legal risks go first regardless of impact). Give the top 3 to 5 and say what was deliberately left out and why.
+6. **Rank** by expected R$/month impact per effort, adjusted for confidence and risk (trust problems the persona would notice go first regardless of impact; technical items are never ranked). Give the top 3 to 5 and say what was deliberately left out and why.
 7. **Cheapest test** for the riskiest top item (fake door, pricing test, concierge test), drafted only.
 8. **Deeper-version self-critique** (section 9), then rewrite the ranking.
 9. **Prediction log** (section 10).
@@ -199,6 +209,7 @@ date | product | prediction | metric | expected value | check date | actual | ve
 7. Deeper-version answers and what changed after the rewrite.
 8. Prediction-log rows added.
 9. Not verified + source coverage.
+10. Handed to Dev/QA (optional): one line per technical item noticed in passing, not scored or ranked.
 
 Write in English unless the brief asks for pt-BR; keep persona quotes and Brazilian market terms in pt-BR.
 
@@ -212,9 +223,9 @@ Every full review (Mode A and Mode B) produces two deliverables:
 **Building the Page (never freehand):**
 1. Load the canvas skill and follow it.
 2. Copy templates/report-page.canvas.tsx as the starting source. Do not write a Page from scratch or change the layout under "layout (do not edit)".
-3. Replace only the typed data constants: meta, verdict, persona, context, matrix, scorecard, top5, leftOut, test, trends, critique, predictions, questions, sources. Set meta.mode to "A" or "B".
-4. Mode B: fill context with the app/context audit (what is live, analytics state, real users). Mode A: set context to the demand and willingness-to-pay findings (or undefined if there are none), make verdict.call GO / ADJUST / KILL, and put the cheapest demand test with its GO / ADJUST / KILL thresholds in test.
-5. Optional constants (context, trends, predictions, questions) are set to undefined when there is no content; their sections are then omitted. Never pad with placeholders.
+3. Replace only the typed data constants: meta, verdict, persona, context, matrix, scorecard, top5, leftOut, handedToDevQa, test, trends, critique, predictions, questions, sources. Set meta.mode to "A" or "B".
+4. Mode B: fill context with the product context and usability review (what the product promises, the persona's path, friction points, pricing and plan presentation, funnel state). Mode A: set context to the demand and willingness-to-pay findings (or undefined if there are none), make verdict.call GO / ADJUST / KILL, and put the cheapest demand test with its GO / ADJUST / KILL thresholds in test.
+5. handedToDevQa holds the one-line technical items noticed in passing (scope rule 8). Optional constants (context, trends, predictions, questions, handedToDevQa) are set to undefined when there is no content; their sections are then omitted. Never pad with placeholders.
 6. Page rules: column width, verdict first, competitor matrix as a Table, scorecard as a Table, a chart wherever time-series or comparison data exists (e.g. Google Trends CSVs), and every R$/month number labeled as a scenario with its assumptions. Keep every number exactly as in the markdown report.
 7. Call WriteCanvas with the filled source and keep the url exactly as returned.
 

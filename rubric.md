@@ -8,6 +8,7 @@
 - Research and drafts only. No spending, no posts, no outreach, no accounts created.
 - Never invent numbers. Back every score with a named, dated source. Otherwise mark it **judgment** or **not verified**.
 - Team gates in the brief still apply (v1 example: a second SaaS stays ungreenlit until LucraCalda has 10 paying users).
+- Scope: the rubric scores market, persona, pricing and profit, not technical quality. Bugs, tests, env vars, analytics plumbing, infra and security are never scored; note them under "Handed to Dev/QA" (SKILL.md rule 8).
 - Score against the product's **own wedge**, written at the top of the review in one line. If the wedge is not stated, write the one the product actually uses and say so.
 
 ## Criteria (score each 1 to 5, unweighted total out of 35)
@@ -18,7 +19,7 @@
 | 2 | **Willingness to pay** | Persona already pays for comparable tools at or above our planned price | Some paid tools, but strong free habit | No paid tools, or clear refusal to pay | Competitor plan prices, one-time sheet prices, paying-user reviews, "grátis" modifiers |
 | 3 | **Competition on the product's own wedge** (5 = least crowded) | Nobody offers the wedge, and the persona wants it | Some rivals offer part of the wedge | Several rivals already ship the wedge | Competitor matrix, wedge column, rivals found by search |
 | 4 | **Reachability** | Persona gathers in findable communities reachable for R$0 | Reachable, but channels unmeasured or crowded | Hard to reach without paid ads | Creators and audiences in the niche, groups/hashtags (not verified if login-walled) |
-| 5 | **Build cost / reuse** (5 = cheapest) | Mostly reuse of existing code and flows; low running cost | Moderate new work | Mostly new data model, integrations, or costly per-use services | Compare unit of work and flows with existing products; AI/API costs |
+| 5 | **Build cost / reuse** (5 = cheapest) | Mostly reuse of existing code and flows; low running cost | Moderate new work | Mostly new data model, integrations, or costly per-use services | Compare unit of work and flows with existing products; AI/API costs. Rough effort for payback only; code quality and architecture are not scored |
 | 6 | **Persona fit** | Solves a loud or sharp top pain of a clearly defined persona, in her workflow | Solves a real but secondary pain, or persona loosely defined | Solves no evidenced pain, or targets the wrong persona | Persona file: pains with evidence, current tools, jobs-to-be-done |
 | 7 | **Unit economics** | Net price and retention plausibly repay acquisition and build within a few months; room for ARPU growth | Viable only with organic acquisition or better retention | Price too low vs fees/costs, or churn likely to erase LTV | Net price after fees, payers needed for target MRR, churn assumptions (labeled), competitor price bands |
 

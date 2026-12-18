@@ -2,6 +2,7 @@
 
 **Author:** Validator · **Date:** <YYYY-MM-DD> · **Requested by:** Money Maker · **Mode:** B (after build)
 **Reviewed:** live app <URL>, repo <owner/repo @ commit>, analytics <available / not available>
+**Scope:** product context, persona, usability, pricing, competition and profit (R$/month scenarios). Technical issues are listed under Handed to Dev/QA, not scored.
 **Rules kept:** read only; research and drafts only; nothing bought, posted, or sent; no accounts created.
 **Evidence tags:** URL + date opened, or *judgment*, or *not verified*.
 
@@ -13,20 +14,22 @@
 
 <link or short version: who, current tools, what she pays, jobs, pains P1..Pn with strength labels>
 
-## 2. Context audit (the app as it is)
+## 2. Product context and usability
 
-| Area | Finding | Evidence |
+| Area | Finding (from the persona's side) | Evidence |
 |---|---|---|
-| Landing promises vs built features | <advertised but missing = trust risk> | |
-| Pricing and free tier vs market | | |
-| Onboarding / first value | | |
-| Known bugs affecting money or trust | | |
-| SEO / analytics basics | | |
-| Roadmap, open issues, earlier decisions | | |
+| What the product promises | <landing and plan promises vs what she gets; advertised but not delivered = trust problem she notices> | |
+| The persona's path | <first visit to first value to paying to returning; where she gets stuck or loses trust> | |
+| Onboarding and time to value | <steps, clarity, how long until the first useful result> | |
+| Clarity and trust signals | <copy, proof, support, cancellation, seller identity as she perceives them> | |
+| Pricing and plan presentation | <price vs market, free tier and trial as shown, paywall clarity> | |
+| Roadmap, open issues, earlier decisions | <context only: what is shipped, rejected or on hold> | |
 
-### Funnel snapshot (analytics)
+Technical items noticed in passing (bugs, tests, env vars, analytics plumbing, rate limits) go under "Handed to Dev/QA" below, one line each.
 
-| Step | Value | Source |
+### Funnel snapshot (product view)
+
+| Step | Value | Source (team analytics or scenario) |
 |---|---|---|
 | Visitors | | |
 | Signups | | |
@@ -34,7 +37,7 @@
 | Paid | | |
 | Churn | | |
 
-If analytics is not available, say so and use labeled scenarios.
+If funnel numbers are not available, say so and use labeled scenarios. Whether analytics is instrumented is Dev/QA's job.
 
 ## 3. Competitor matrix
 
@@ -59,7 +62,7 @@ Math and assumptions per item: <link to feature scorecard>
 
 ## 6. Recommended order of work
 
-1. <trust/compliance fixes first>
+1. <trust or usability problems the persona would notice first>
 2. <...>
 3. <...>
 
@@ -85,6 +88,12 @@ Math and assumptions per item: <link to feature scorecard>
 
 - Not verified: <...>
 - Worked: <...> · Blocked: <...> · Not attempted: <...>
+
+## Handed to Dev/QA (optional)
+
+Technical items noticed in passing. Not scored, ranked or recommended by Validator.
+
+- <one line per item, e.g. payment E2E test still open (#27)>
 
 ## Delivery
 

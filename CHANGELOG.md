@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.2.0 - 2026-12-18
+
+Validator refocused on product scope: context, persona, usability and profit, not technical issues (Tales, 18 Dec 2026).
+
+Added
+- SKILL.md rule 8: scope rule. In scope: market and context fit, persona, demand and willingness to pay, pricing and packaging, competitors, usability from the persona's side, the funnel as product questions, feature profitability as R$/month scenarios, growth channels. Out of scope: bugs, code quality, E2E or payment tests, env vars and config, analytics instrumentation and plumbing, rate limits, infra and performance, security. Technical items noticed in passing go one line each under "Handed to Dev/QA", never scored or ranked. Legal or compliance items count only as usability or trust problems the persona sees.
+- "Handed to Dev/QA" (optional) in templates/report-after-build.md, templates/report-before-build.md and templates/feature-scorecard.md, and as the optional handedToDevQa constant in templates/report-page.canvas.tsx, shown under "Deliberately left out" inside section 6.
+
+Changed
+- Mode B "context audit" renamed "Product context and usability" review in SKILL.md, README.md, templates/report-after-build.md, templates/report-page.md and the Page template's section heading: what the product promises, the persona's path, friction points, pricing and plan presentation, funnel state. Removed the audit rows for known bugs and SEO/analytics basics.
+- Ranking and priority rules no longer put compliance, legal or technical risks first; trust or usability problems the persona would notice go first.
+- rubric.md: scope note; build cost is rough effort for payback only.
+- Page template example data (LucraCalda, 18 Dec): the real-money E2E tests, legal env vars, analytics patch and #145 rate limit/hygiene items moved from the verdict actions, scorecard and ranked top actions into handedToDevQa; the analytics instrumentation group reduced to the funnel baseline; the missing seller identity kept only as a trust problem the persona sees.
+
+Unchanged
+- examples/lucracalda/: historical record of the 10 Dec 2026 review, left as written.
+
 ## 2.1.0 - 2026-12-18
 
 Page deliverable and direct delivery to Tales.

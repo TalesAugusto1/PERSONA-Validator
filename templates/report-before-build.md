@@ -1,6 +1,7 @@
 # Before-build validation: <idea / niche>
 
 **Author:** Validator · **Date:** <YYYY-MM-DD> · **Requested by:** Money Maker · **Mode:** A (before build)
+**Scope:** market, persona, usability of the concept, pricing and profit. Technical feasibility details belong to Dev/QA.
 **Rules kept:** research and drafts only; nothing bought, posted, or sent; no accounts created.
 **Evidence tags:** URL + date opened, or *judgment*, or *not verified*.
 
@@ -37,7 +38,7 @@
 ## 5. Reachability, build cost and reuse
 
 - Reachability: <channels, R$0 options, evidence or judgment>
-- Build cost: <S/M/L, reuse from existing products, ongoing costs>
+- Build cost: <S/M/L rough effort as it affects payback, reuse from existing products, ongoing costs such as AI calls and payment fees; architecture and implementation choices are Dev's>
 
 ## 6. Unit economics of the product
 
@@ -89,6 +90,12 @@ Caps and ranking rules applied: <...>
 
 - Not verified: <...>
 - Worked: <...> · Blocked: <...> · Not attempted: <...>
+
+## Handed to Dev/QA (optional)
+
+Technical items noticed in passing (e.g. on an existing landing page or prototype). Not scored, ranked or part of the verdict.
+
+- <one line per item>
 
 ## Delivery
 

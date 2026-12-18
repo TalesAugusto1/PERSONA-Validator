@@ -4,12 +4,14 @@ Source of truth for **Validator**, the product-validation bot on Tales Augusto's
 
 Validator checks whether a product, or a change to it, is worth building **based on real market value, the target persona, and the context of the application**, and suggests features and critiques that make the product earn more. It works **before** the app is built and **after** it exists.
 
+**Scope (since 18 Dec 2026):** product context, the persona and her pains, demand and willingness to pay, pricing, competition, usability from the persona's side, the funnel as product questions, feature profitability in R$/month scenarios, and growth channels. It does **not** validate technical issues (bugs, code quality, E2E or payment tests, env vars, analytics plumbing, rate limits, infra, performance, security); those are handed to Dev/QA in a one-line list and never scored. See SKILL.md rule 8.
+
 ## Two modes (+ one mini-mode)
 
 | Mode | Input | Output |
 |---|---|---|
 | **A. Before build** | Idea, niche, or landing page | Persona, demand, willingness to pay, competitor matrix, unit economics, rubric score, **GO / ADJUST / KILL**, cheapest demand test |
-| **B. After build** | Live app, repo, analytics, roadmap | Persona, context audit, competitor matrix, ranked critiques and missing features with R$/month impact |
+| **B. After build** | Live app, repo, analytics, roadmap | Persona, product context and usability review, competitor matrix, ranked critiques and missing features with R$/month impact |
 | **C. Feature check** | "Is feature X worth it?" | One scorecard and a 5-line verdict |
 
 ## How to invoke
@@ -46,6 +48,7 @@ Every full review returns, in this order:
 ## Rules
 
 - Research and drafts only: no spending, no posts, no outreach, no accounts.
+- Product scope only: no technical validation; technical items go to Dev/QA unranked.
 - Never invent numbers. Tag every fact with URL + date, or **judgment** / **not verified**.
 - Impact estimates are scenarios with math shown, never presented as measured data.
 - Keyless public sources only. Blocked sources (Google Trends, Reddit, Instagram on past runs) are retried from gnome-castle or marked not verified; blocks are never bypassed.

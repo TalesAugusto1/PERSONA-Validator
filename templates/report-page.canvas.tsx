@@ -29,7 +29,9 @@ type Persona = {
   pains: Row[];
 };
 
-// Optional. Mode B context audit; Mode A demand + willingness to pay. Omit (undefined) to hide the section.
+// Optional. Mode B product context and usability review (what the product promises, the persona's path,
+// friction points, pricing and plan presentation, funnel state); Mode A demand + willingness to pay.
+// Omit (undefined) to hide the section. No technical audits: bugs, tests, env vars, analytics plumbing go to handedToDevQa.
 type Audit = {
   heading: string;
   intro: string;
@@ -47,6 +49,11 @@ type Scorecard = {
 
 type Top5 = { columns: string[]; rows: Row[] };
 type LeftOut = { item: string; reason: string }[];
+
+// Optional. Technical items noticed in passing (bugs, E2E or payment tests, env vars, analytics
+// instrumentation, rate limits, infra, security), one line each. Shown under "Handed to Dev/QA"; never scored or ranked.
+// Omit (undefined) when there are none.
+type HandedToDevQa = string[];
 
 type Test = {
   name: string;
@@ -77,7 +84,7 @@ type Sources = { notVerified: string; columns: string[]; rows: Row[] };
 
 const meta: Meta = {
   title: "LucraCalda: production review (18 Dec 2026)",
-  summary: "Validator's Mode B review of the live lucracalda.com.br: adjust before pushing traffic. The product improved sharply since 10 Dec, but it has zero real users and payment, legal, free-tier and analytics fixes sit in front of revenue.",
+  summary: "Validator's Mode B review of the live lucracalda.com.br: adjust before pushing traffic. The product improved sharply since 10 Dec, but it has zero real users and the free-tier cut, the hidden 7-day Pro trial and missing distribution sit in front of revenue.",
   mode: "B",
   product: "LucraCalda",
   date: "18 Dec 2026",
@@ -93,19 +100,11 @@ const meta: Meta = {
 
 const verdict: Verdict = {
   call: "ADJUST BEFORE TRAFFIC PUSH",
-  statement: "Product quality jumped sharply since Dec 10, but zero real users exist and 3 launch blockers plus 1 pricing/cap error sit in front of revenue.",
+  statement: "Product quality jumped sharply since Dec 10, but zero real users exist; the 2-recipe free cap, the hidden 7-day Pro trial and missing distribution sit in front of revenue.",
   actions: [
-    {
-      title: "Unblock trust and legal before any traffic (P0)",
-      detail: "Run the real R$ 19,90 Mercado Pago end-to-end test (https://github.com/TalesAugusto1/precifica-doces/issues/27, still open) plus a real Pix prepaid pass end-to-end test (/assinatura/pix), and set VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_DOCUMENT and VITE_LEGAL_ADDRESS in prod so /termos and /privacidade comply with Decreto nº 7.962/2013 and LGPD.",
-    },
     {
       title: "Reverse the 2-recipe free cap to 5 recipes and advertise the 7-day Pro trial on / and /planos (P1, effort S)",
       detail: "Cutting Free from 5 to 2 on Dec 17 puts LucraCalda 2.5×–10× below rivals (5–20 recipes, or unlimited free on newly surfaced Receitório), while the already-built 7-day Pro trial is hidden inside /termos.",
-    },
-    {
-      title: "Patch analytics before traffic arrives (P1, effort S)",
-      detail: "Add subscription_cancelled (and trial_started / coupon_redeemed) to ANALYTICS_EVENTS, fix cross-session funnel stitching (sessionStorage currently breaks Day-1 signup to Day-8 post-trial payment attribution), and build a minimal SQL funnel readout.",
     },
     {
       title: "Shift focus from building more features to R$ 0 acquisition (P1)",
@@ -145,15 +144,14 @@ const persona: Persona = {
 };
 
 const context: Audit | undefined = {
-  heading: "Context audit",
-  intro: "Production, repo and analytics as of 18 Dec 2026. Trust and compliance risks come first.",
+  heading: "Product context and usability",
+  intro: "Production, repo and analytics as of 18 Dec 2026, read from the persona's side. Trust and usability problems she would notice come first; technical items noticed in passing are listed under Handed to Dev/QA.",
   groups: [
     {
-      heading: "Trust, compliance and launch risks",
+      heading: "Trust and usability as the persona sees them",
       columns: ["ID", "Risk", "Severity", "Backlog"],
       rows: [
-        ["T1", "No verified real-money payment end-to-end, card or Pix. Neither Mercado Pago recurring card (R$ 19,90/mês, R$ 149/ano) nor the new Pix prepaid pass (/assinatura/pix, PRs #83–#85) has completed a verified real-money cycle in prod. pix_payments = 0 and payment_events = 0 in prod DB (18 Dec 2026). Payment-without-unlock is the #1 1★ trust killer (P5).", { text: "P0 blocker", tone: "danger" }, "Card covered by #27 (open); Pix E2E test not tracked (#49 is stale)"],
-        ["T2", "Missing seller legal identity on live /termos and /privacidade. Pages show only \"LucraCalda\" and contato@lucracalda.com.br, with no corporate name, CPF/CNPJ or address. VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_DOCUMENT and VITE_LEGAL_ADDRESS are all unset in prod. Decreto nº 7.962/2013 (art. 2º, I) and LGPD (arts. 9º, 41) require identifying the seller. Inbox deliverability not verified.", { text: "P0/P1 compliance", tone: "danger" }, "New, not in backlog"],
+        ["T2", "Missing seller identity on live /termos and /privacidade, seen as trust: the pages show only \"LucraCalda\" and contato@lucracalda.com.br, with no corporate name, CPF/CNPJ or address, so a buyer about to pay cannot see who she is paying. The technical fix (legal env vars) is handed to Dev/QA.", { text: "P1 trust", tone: "warning" }, "New, not in backlog"],
         ["T3", "Hidden 7-day Pro trial. /termos section 3 promises \"Teste Pro: contas novas ganham 7 dias de teste do Pro no app, sem cartão e sem cobrança.\" and code implements trial_ends_at, yet neither / nor /planos mentions it, only \"2 receitas grátis, sem cartão\".", { text: "P1 conversion and trust", tone: "warning" }, "New, not in backlog"],
         ["T4", "Dec 10 trust risk (\"Alerta\" and \"Histórico\" advertised but unbuilt) is resolved. Wave 3b shipped price history, monthly reminders and 1-tap updates. Honest margin math verified live on /calculadora (Custo R$ 1,17, Margem 30%, Venda R$ 1,67, Lucro R$ 0,50 = 29.94% true margin).", { text: "Resolved", tone: "success" }, "Closed (#36–#39, #77–#78)"],
       ],
@@ -171,16 +169,9 @@ const context: Audit | undefined = {
       ],
     },
     {
-      heading: "Analytics and funnel instrumentation (#29)",
+      heading: "Funnel state (product view)",
       bullets: [
         "Baseline (Money Maker, 18 Dec): 0 paying users, 0 real signups (auth.users = 0, pix_payments = 0, DB wiped Dec 17 and Dec 18; no Mercado Pago revenue). This is a pre-traction review; all funnel rates in the scorecard are judgment or source benchmarks.",
-        "Read-only aggregate query on public.analytics_events (18 Dec 2026): 1,349 rows across 1,067 anonymous sessions (Dec 12: 51; Dec 14: 5; Dec 16: 418; Dec 17: 494; Dec 18: 379; last event 2026-12-18 07:54 UTC, 04:54 BRT). QA and usability-sweep traffic, not real demand (Money Maker, 18 Dec).",
-        "Events observed (9 of 19 defined): landing_view (565 / 447 sessions), signup_start (413 / 375), price_viewed (186 / 154), paywall_viewed (98 / 98), first_price_reached (31 / 31), first_recipe_created (29 / 29), calculator_view (9 / 9), calculator_priced (8 / 8), signup_complete (8 / 8).",
-        "Events with 0 rows (10 of 19): checkout_start, pix_start, pix_copied, pix_paid, subscription_active, calculator_save_click, quote_link_fakedoor_click, quote_link_fakedoor_interest, lifetime_fakedoor_click, lifetime_fakedoor_interest.",
-        "Signup, first price, paywall, checkout, paid: defined, and top-of-funnel events fire cleanly in QA. Checkout and paid events are untested in prod (0 rows).",
-        "Cancel / churn: missing. There is no subscription_cancelled event, and settings.tsx does not call track() on cancel. Churn can only be approximated from users.subscription_status snapshots.",
-        "Cross-session stitching: broken for trial cohorts. track.ts stores lc_analytics_session in sessionStorage with no user_id, so a Day-1 signup and a Day-8 payment after the 7-day trial produce two unlinked session IDs.",
-        "Missing retention/growth events and dashboard: no trial_started, coupon_redeemed, price_updated or discount_simulator_used events, and no dashboard (Money Maker, 18 Dec).",
       ],
     },
   ],
@@ -255,24 +246,9 @@ const scorecard: Scorecard = {
   ],
   items: [
     {
-      id: "1", item: "Real-money E2E billing test: MP Card (#27) + Pix pass (/assinatura/pix)", type: "Trust blocker", pain: "P5", lever: "Conversion and retention (trust)", effort: "S (0.5d)", confidence: "High",
-      impact: "Protects 100% of revenue (prevents broken-unlock churn like Lucro na Confeitaria 1★ reviews). At 20 payers, avoids R$ 378/mo lost or refunded (judgment).",
-      status: "Card covered by #27 (open); Pix E2E new (#49 stale). Money Maker, 18 Dec; Play reviews (18 Dec 2026).",
-    },
-    {
-      id: "2", item: "Populate legal entity env vars (VITE_LEGAL_*) and verify contato@ inbox", type: "Compliance / trust", pain: "P5 (trust)", lever: "Conversion (trust)", effort: "S (0.5d)", confidence: "High",
-      impact: "Risk reduction (Decreto 7.962/2013 and LGPD compliance before charging). Not modeled as direct MRR lift.",
-      status: "New. src/lib/legal/legal-info.ts and live /termos (18 Dec 2026).",
-    },
-    {
       id: "3", item: "Restore Free cap from 2 to 5 recipes + advertise 7-day Pro trial and annual R$ 149 on / and /planos", type: "Critique / pricing", pain: "P4, P1", lever: "Acquisition, signup and conversion", effort: "S (1d)", confidence: "Medium",
       impact: "Low: +2 pp signup (15% to 17%, +20 signups) × 40% act × 4% paid × R$ 18,91 = +R$ 6/mo (new MRR/mo; +R$ 36/mo after 6 mo). Base: +5 pp signup (15% to 20%, +50 signups) + +1.5 pp paid conv (4% to 5.5%) on 80 act = +2.0 payers/mo = +R$ 38/mo new MRR (about R$ 227/mo steady-state at 6-mo avg life, judgment). High: +8 pp signup + +3 pp conv = +3.7 payers/mo = +R$ 70/mo new MRR (about R$ 420/mo at 6 mo).",
       status: "New critique (reverses Dec 17 #124 cut; #47 was closed Dec 12). Matrix (18 Dec 2026); /, /planos, /termos (18 Dec 2026).",
-    },
-    {
-      id: "4", item: "Fix analytics taxonomy and attribution: add subscription_cancelled, trial_started, coupon_redeemed, cross-session stitching + SQL funnel view", type: "Measurement", pain: "n/a (enabler)", lever: "All levers (visibility)", effort: "S (1–2d)", confidence: "High",
-      impact: "Indirect: without this, trial-to-paid conversion and churn cannot be measured, risking wasted dev weeks (judgment).",
-      status: "New. src/lib/analytics/events.ts, track.ts, Supabase analytics_events (18 Dec 2026).",
     },
     {
       id: "5", item: "R$ 0 organic acquisition push: /calculadora SEO/share loop + educator coupon (FELIZNATAL2026 / creator codes) + desktop-web positioning", type: "Growth / distribution", pain: "P1, P4", lever: "Acquisition", effort: "S/M (2–4d)", confidence: "Medium",
@@ -284,11 +260,6 @@ const scorecard: Scorecard = {
       impact: "Low: 150 signups × +5 pp act × 4% × R$ 18,91 = +R$ 6/mo new MRR. Base: 150 × +12 pp act × 4% × R$ 18,91 = +R$ 14/mo new MRR (about R$ 82/mo at 6 mo, judgment). High: 150 × +20 pp act × 5% × R$ 18,91 = +R$ 28/mo new MRR.",
       status: "New. Missô landing (18 Dec 2026); YouTube spreadsheet habit (785k views, 10 Dec 2026). Wait until more than 100 signups confirm setup drop-off.",
     },
-    {
-      id: "7", item: "Close stale #49 + finish #145 rate limit on /api/referral/validate", type: "Hygiene / security", pain: "n/a", lever: "Risk reduction", effort: "S (0.5d)", confidence: "High",
-      impact: "Prevents coupon brute-forcing (FELIZNATAL2026 grants free Pro without card, #116/#120).",
-      status: "Covered by #145 (open) and stale #49 (close).",
-    },
   ],
   note: "Already covered or shipped, not re-proposed: honest margin + fees + waste (#77), price-update loop + history (#36–#39), templates/onboarding//calculadora (#41–#43), WhatsApp footer (#60), Páscoa kit (#61), educator coupon field (#62, #120), discount simulator (#59), cancel confirm and Reativar Pro (#57–#58), Pro CTA routing and hydration gate (#54–#55), quote-link and lifetime fake doors (#50, #63), Pix prepaid pass (#83–#85).",
 };
@@ -296,11 +267,8 @@ const scorecard: Scorecard = {
 const top5: Top5 = {
   columns: ["Rank", "Action", "Effort", "Base impact (scenario)", "Confidence", "Why this rank"],
   rows: [
-    ["1", "Run real-money E2E tests: MP Card (#27) + Pix pass (/assinatura/pix)", "S", "Protects 100% of billing", "High", "P0 trust gate; Play reviews prove failed unlock kills apps instantly."],
-    ["2", "Set VITE_LEGAL_* entity/CNPJ/address env vars + verify contato@ inbox", "S", "Legal compliance", "High", "P0/P1 legal gate before taking real Brazilian consumer payments."],
-    ["3", "Restore Free cap to 5 recipes + advertise 7-day Pro trial and R$ 149/ano on / and /planos", "S", "+R$ 38/mo new MRR (about R$ 227/mo at 6 mo)", "Medium", "Fixes biggest competitive handicap (2 vs 5–20/unlimited) and /termos mismatch in 1 day."],
-    ["4", "Patch analytics (subscription_cancelled, cross-session stitching, SQL funnel view) + #145 rate limit", "S", "Enables all future decisions + stops coupon abuse", "High", "Must land before the first real traffic cohort so Day-1 to Day-8 trial conversion is readable."],
-    ["5", "Launch R$ 0 organic acquisition test (first 50–100 real confeiteiras via /calculadora + WhatsApp/YouTube comments/educators, with Tales's OK)", "S/M", "+R$ 69/mo new MRR (about R$ 414/mo at 6 mo)", "Medium", "With 0 real users, distribution is now the binding constraint, not features. Lead with creators, educators and content and \"planilha grátis\" framing of /calculadora; SEO is slow. Rank unchanged."],
+    ["1", "Restore Free cap to 5 recipes + advertise 7-day Pro trial and R$ 149/ano on / and /planos", "S", "+R$ 38/mo new MRR (about R$ 227/mo at 6 mo)", "Medium", "Fixes biggest competitive handicap (2 vs 5–20/unlimited) and /termos mismatch in 1 day."],
+    ["2", "Launch R$ 0 organic acquisition test (first 50–100 real confeiteiras via /calculadora + WhatsApp/YouTube comments/educators, with Tales's OK)", "S/M", "+R$ 69/mo new MRR (about R$ 414/mo at 6 mo)", "Medium", "With 0 real users, distribution is now the binding constraint, not features. Lead with creators, educators and content and \"planilha grátis\" framing of /calculadora; SEO is slow. Rank unchanged."],
   ],
 };
 
@@ -313,11 +281,18 @@ const leftOut: LeftOut = [
   { item: "Second SaaS", reason: "Blocked by team gate (fewer than 10 paying LucraCalda users)." },
 ];
 
+const handedToDevQa: HandedToDevQa | undefined = [
+  "Payment: run the real-money E2E tests for Mercado Pago card (R$ 19,90/mês, #27, open) and the Pix prepaid pass (/assinatura/pix); neither has a verified real-money cycle in prod (pix_payments = 0, payment_events = 0, 18 Dec 2026).",
+  "Legal config: VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_DOCUMENT and VITE_LEGAL_ADDRESS are unset in prod, and contato@lucracalda.com.br deliverability is unverified.",
+  "Analytics plumbing: add subscription_cancelled, trial_started and coupon_redeemed; fix cross-session stitching (sessionStorage, no user_id); add a SQL funnel readout (#29).",
+  "Hygiene and security: close stale #49 (superseded by #83–#85); #145 leftovers (flaky test, /api/referral/validate rate limit against coupon brute-forcing, hours validation, 90% margin cap notice, crossfade overlap).",
+];
+
 const test: Test = {
   name: "First-Cohort Acquisition and Cap/Trial Test (14 days, R$ 0)",
   lines: [
     { label: "Status", value: "Drafted only, R$ 0, needs Tales's OK" },
-    { label: "Prerequisite", value: "Items 1, 2, 3 (5 recipes + visible 7-day trial) and 4 (analytics stitching + cancel event) live in prod" },
+    { label: "Prerequisite", value: "Item 3 (5 recipes + visible 7-day trial) live in prod" },
     { label: "Audience and channel", value: "Confeiteiras caseiras via (a) 3–5 helpful comments/posts linking https://lucracalda.com.br/calculadora?utm_source=... on pricing-pain threads/groups (where allowed) or (b) 10 direct DMs/invites to confeiteiras or small YouTube creators using a tracked referral code. Nothing posted." },
   ],
   promise: "Descubra o preço certo dos seus doces no celular ou computador — sem anúncios, sem planilha, 7 dias de Pro grátis sem cartão.",
@@ -561,6 +536,11 @@ export default function App() {
         <Section heading="Deliberately left out">
           <Rows rows={leftOut.map((l) => ({ title: l.item, detail: l.reason }))} />
         </Section>
+        {handedToDevQa && handedToDevQa.length > 0 ? (
+          <Section heading="Handed to Dev/QA" caption="Technical items noticed in passing. Not scored or ranked by Validator.">
+            <BulletList items={handedToDevQa} />
+          </Section>
+        ) : null}
       </Section>
 
       <Section heading={isA ? "Cheapest demand test" : "Cheapest test"} id="test">

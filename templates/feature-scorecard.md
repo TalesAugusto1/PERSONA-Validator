@@ -15,12 +15,16 @@
 
 ## Summary table
 
-| # | Item (feature or critique) | Type: feature / fix / trust / pricing | Persona pain | Lever | Effort S/M/L | R$/month impact (base) | Confidence | Priority |
+| # | Item (feature or critique) | Type: feature / usability / trust / pricing / growth | Persona pain | Lever | Effort S/M/L | R$/month impact (base) | Confidence | Priority |
 |---|---|---|---|---|---|---|---|---|
 | 1 | | | P? | | | | | |
 | 2 | | | | | | | | |
 
-Priority = rank by impact per effort, adjusted for confidence; trust/compliance risks first.
+Priority = rank by impact per effort, adjusted for confidence; trust or usability problems the persona would notice first.
+
+Product items only. Technical items (bugs, tests, env vars, analytics plumbing, rate limits, infra, security) are not scored here; list them in one line each under "Handed to Dev/QA".
+
+**Handed to Dev/QA (optional):** <one line per technical item noticed in passing>
 
 ## Detail per item
 
@@ -29,7 +33,7 @@ Priority = rank by impact per effort, adjusted for confidence; trust/compliance 
 - **What:** <one or two sentences>
 - **Persona pain:** P? <pain>
 - **Lever:** acquisition / activation / conversion to paid / retention / ARPU
-- **Effort:** S / M / L (<reason, repo evidence if any>)
+- **Effort:** S / M / L (<reason; rough sizing only, Dev owns the technical estimate>)
 - **Market check:** who ships it (matrix row), do users ask for it (evidence)
 - **Impact math:**
   - Formula: <e.g. activated free users x lift in paid conversion x net price>
